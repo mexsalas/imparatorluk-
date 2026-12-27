@@ -1,0 +1,19 @@
+name: derle
+on: [push, workflow_dispatch]
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - run: |
+          unzip -o '*.zip'
+          dotnet build ImparatorlukBaskini/Source -c Release
+          rm -rf ImparatorlukBaskini/Source
+          mkdir out && mv ImparatorlukBaskini out/
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ImparatorlukBaskini
+          path: out
